@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --plt-bg: #f8fafc;
+    --plt-fg: #0f172a;
+    --plt-card: #ffffff;
+    --plt-card-fg: #0f172a;
+    --plt-primary: #2563eb;
+    --plt-primary-fg: #ffffff;
+    --plt-secondary: #64748b;
+    --plt-secondary-fg: #ffffff;
+    --plt-muted: #f1f5f9;
+    --plt-muted-fg: #64748b;
+    --plt-accent: #3b82f6;
+    --plt-accent-fg: #ffffff;
+    --plt-border: #e2e8f0;
+    --plt-input: #e2e8f0;
+    --plt-ring: #2563eb;
+    --plt-radius: 0.5rem;
+    --plt-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --plt-font-mono: 'JetBrains Mono', monospace;
+  }
+
+  .dark {
+    --plt-bg: #0b0f17;
+    --plt-fg: #f8fafc;
+    --plt-card: #111827;
+    --plt-card-fg: #f8fafc;
+    --plt-primary: #3b82f6;
+    --plt-primary-fg: #ffffff;
+    --plt-secondary: #475569;
+    --plt-secondary-fg: #f8fafc;
+    --plt-muted: #1e293b;
+    --plt-muted-fg: #94a3b8;
+    --plt-accent: #60a5fa;
+    --plt-accent-fg: #0b0f17;
+    --plt-border: #1e293b;
+    --plt-input: #1e293b;
+    --plt-ring: #3b82f6;
+  }
+
+  /* SaaS Modern Professionals Theme */
+  [data-theme="saas"] {
+    --plt-primary: #2563eb;
+    --plt-primary-fg: #ffffff;
+    --plt-radius: 0.5rem;
+  }
+
+  /* Terminal Hacker Cyberpunk Neon Theme */
+  [data-theme="terminal"] {
+    --plt-bg: #090d16;
+    --plt-fg: #00ffc2;
+    --plt-card: #0d1322;
+    --plt-card-fg: #e2e8f0;
+    --plt-primary: #00ffc2;
+    --plt-primary-fg: #090d16;
+    --plt-secondary: #7000ff;
+    --plt-secondary-fg: #ffffff;
+    --plt-muted: #151d30;
+    --plt-muted-fg: #83958c;
+    --plt-border: #1e2d42;
+    --plt-input: #1e2d42;
+    --plt-ring: #00ffc2;
+    --plt-radius: 0.25rem;
+    --plt-font-sans: 'Geist', system-ui, sans-serif;
+    --plt-font-mono: 'JetBrains Mono', monospace;
+  }
+
+  /* Modern Swiss Minimalist Theme */
+  [data-theme="swiss"] {
+    --plt-bg: #f4f4f5;
+    --plt-fg: #000000;
+    --plt-card: #ffffff;
+    --plt-card-fg: #000000;
+    --plt-primary: #0047ab;
+    --plt-primary-fg: #ffffff;
+    --plt-secondary: #000000;
+    --plt-secondary-fg: #ffffff;
+    --plt-muted: #e4e4e7;
+    --plt-muted-fg: #52525b;
+    --plt-border: #000000;
+    --plt-input: #000000;
+    --plt-ring: #0047ab;
+    --plt-radius: 0px;
+    --plt-font-sans: 'Inter', system-ui, sans-serif;
+  }
+}
+
+/* Base Component Classes with CSS Prefix plt- */
+.plt-body {
+  background-color: var(--plt-bg);
+  color: var(--plt-fg);
+  font-family: var(--plt-font-sans);
+  min-height: 100vh;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Custom Scanline Effect for Terminal Theme */
+.plt-scanline {
+  position: relative;
+  overflow: hidden;
+}
+
+.plt-scanline::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  z-index: 10;
+  background-size: 100% 3px, 6px 100%;
+  pointer-events: none;
+  opacity: 0.6;
+}
