@@ -21,70 +21,26 @@ Library ini dirancang untuk dapat dipakai berulang kali (*reusable*) pada projec
 
 ---
 
-## Struktur Komponen UI Library
-
-### 1. Atomic UI Components (`src/components/ui/`)
-- **Typography & Typeset (`Typography.tsx`):** Semantik Heading (`h1`-`h4`), Body (`lg`, `md`, `sm`), Caption, dan Code Block.
-- **Button & Action (`Button.tsx`):** Varian `primary`, `secondary`, `outline`, `ghost`, `danger`, `terminal`, mendukung status *loading* dan ikon.
-- **Animated Icons (`AnimatedIcon.tsx`):** Ikon dinamis berbasis `lucide-react` dengan animasi `pulse`, `spin`, `bounce`, dan `glow`.
-- **Badge (`Badge.tsx`):** Penanda status (`default`, `secondary`, `outline`, `success`, `warning`, `error`, `neon`).
-- **Avatar (`Avatar.tsx`):** Profil pengguna dengan *status indicator* (`online`, `offline`, `busy`, `away`) dan gambar/fallback teks.
-- **Input Field (`Input.tsx`):** Input teks terstruktur dengan penanganan *label*, *helper text*, *error state*, serta ikon kiri/kanan.
-- **Checkbox (`Checkbox.tsx`):** Elemen centang custom yang terakses via keyboard.
-- **Switch (`Switch.tsx`):** Elemen sakelar *toggle* interaktif.
-- **Select (`Select.tsx`):** Menu pilihan *dropdown* native dengan gaya kustom.
-- **Card System (`Card.tsx`):** Kontainer modular (`CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`) dengan varian `glass`, `neon`, dan `swiss`.
-- **Accordion (`Accordion.tsx`):** Komponen ekspansi konten bersarang.
-- **Dialog / Modal (`Dialog.tsx`):** Modal dialog terakses dengan *backdrop blur* dan penanganan *Escape key*.
-- **Tooltip (`Tooltip.tsx`):** Petunjuk melayang interaktif di 4 arah (*top*, *bottom*, *left*, *right*).
-- **Dropdown Menu (`Dropdown.tsx`):** Menu popover melayang untuk tindakan cepat.
-- **Alert (`Alert.tsx`):** Komponen pemberitahuan sistem (`info`, `success`, `warning`, `error`).
-- **Progress Bar (`Progress.tsx`):** Indikator batang kemajuan dengan opsi teks persentase dan efek *neon*.
-- **Tabs (`Tabs.tsx`):** Navigasi tab dengan varian `underline`, `pills`, dan `segmented`.
-- **Table (`Table.tsx`):** Tabel data berdensitas tinggi (`TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell`).
-- **Motion Effect (`MotionEffect.tsx`):** Wrapper animasi mikro dan makro terintegrasi `framer-motion` (`fade`, `slideUp`, `scale`, `hoverScale`).
-
----
-
-### 2. Compound Components & Visualizations (`src/components/compound/` & `src/components/charts/`)
-- **AreaChart, BarChart, LineChart, PieChart:** Wrapper grafik teresponsif terintegrasi Recharts yang mengikuti token warna tema secara langsung.
-- **AdvancedDataTable (`AdvancedDataTable.tsx`):** Tabel data interaktif lengkap dengan pencarian real-time dan paginasi otomatis.
-- **CommandKbar (`CommandKbar.tsx`):** Palette perintah melayang (*Command Palette*) yang dipicu tombol `Ctrl + K` / `Cmd + K`.
-- **StatsCard (`StatsCard.tsx`):** Kartu metrik ringkasan dengan indikator perubahan tren persentase positif/negatif.
-- **FilterBar (`FilterBar.tsx`):** Baris penyaring data gabungan antara pencarian teks dan dropdown penyaring.
-
----
-
-### 3. Enterprise Domain Blocks (`src/components/domains/`)
-- **SaaS Dashboard (`SaaSBlock.tsx`):** Pusat metrik ARR/MRR, churn rate, dan tren pertumbuhan pelanggan.
-- **CRM Pipeline (`CRMBlock.tsx`):** Manajemen prospek penjualan, pipeline deal, dan kontak.
-- **Billing Studio (`BillingBlock.tsx`):** Pengelolaan faktur, status pembayaran, dan penagihan berulang.
-- **NMS / NOC Monitor (`NMSBlock.tsx`):** Pemantauan node ISP, bandwidth FTTH OLT, suhu CPU, dan anomali rute BGP.
-- **GIS Spatial Analytics (`GISBlock.tsx`):** Visualisasi peta geospasial jaringan serat optik dan titik POP.
-- **ERP & HRM Suite (`ERPBlock.tsx`):** Pengelolaan data karyawan, rekapitulasi kehadiran, dan payroll.
-- **Inventory Logistics (`InventoryBlock.tsx`):** Pelacakan stok gudang, SKU, dan pemicu reorder otomatis.
-- **Omni-Channel Inbox (`OmniChannelBlock.tsx`):** Hub komunikasi terpadu (WhatsApp API, Live Chat, Email).
-- **Cloud Files Repository (`CloudFilesBlock.tsx`):** Manajer berkas awan, versi dokumen, dan sinkronisasi aset.
-- **CMS Content Studio (`CMSBlock.tsx`):** Studio pembuat konten headless page dan lokalisasi konten.
-
----
-
 ## Matriks Kategori Komponen Library
 
-Berikut adalah pemetaan status komponen yang **Sudah Dibuat (Created)**, **Must-Have (Wajib Ada)**, dan **Nice-to-Have (Nilai Tambah)** untuk pengembangan project-project enterprise:
+Seluruh komponen **Must-Have** dan **Nice-to-Have** telah dibuat secara lengkap:
 
 | Nama Komponen / Block | Kategori | Status | Peruntukan Domain Utama |
 | :--- | :--- | :--- | :--- |
 | **Typography & Typeset** | Atomic | Created (Must-Have) | Semua Project Enterprise |
 | **Button & Animated Icons** | Atomic | Created (Must-Have) | Semua Project Enterprise |
 | **Input, Checkbox, Switch, Select** | Atomic | Created (Must-Have) | Form & Input Data |
+| **Calendar & Date Picker Range** | Atomic | Created (Must-Have) | ERP, Billing, Booking |
 | **Card System & Accordion** | Atomic | Created (Must-Have) | Dashboard & Kontainer |
 | **Dialog, Tooltip, Dropdown** | Atomic | Created (Must-Have) | Interaksi Popover & Modal |
 | **Alert, Progress, Badge, Avatar** | Atomic | Created (Must-Have) | Feedback & Status Profil |
 | **Tabs & Table System** | Atomic | Created (Must-Have) | Struktur Data & Navigasi |
 | **AreaChart, BarChart, LineChart, PieChart** | Visualisasi | Created (Must-Have) | SaaS, Billing, NMS, ERP |
 | **AdvancedDataTable & FilterBar** | Compound | Created (Must-Have) | CRM, Billing, Inventory, ERP |
+| **Kanban Drag-and-Drop Board** | Compound | Created (Must-Have) | CRM, Task Management |
+| **Rich Text Editor (WYSIWYG)** | Compound | Created (Nice-to-Have)| CMS & Omni-Channel Email |
 | **CommandKbar (Ctrl+K)** | Compound | Created (Nice-to-Have)| SaaS, NMS, Cloud Files |
+| **Topology Map (3D Fiber Mesh)** | Domain | Created (Nice-to-Have)| NMS, Subsea Network Map |
 | **SaaS Performance Block** | Domain | Created (Must-Have) | SaaS, Subscription Business |
 | **CRM Sales Pipeline Block** | Domain | Created (Must-Have) | CRM, Account Management |
 | **Billing & Invoice Studio Block** | Domain | Created (Must-Have) | Billing, Finance, Accounting |
@@ -95,20 +51,11 @@ Berikut adalah pemetaan status komponen yang **Sudah Dibuat (Created)**, **Must-
 | **Omni-Channel Inbox Block** | Domain | Created (Must-Have) | Support, Omni-Channel Messaging |
 | **Cloud Files Repository Block** | Domain | Created (Must-Have) | Cloud Asset Management |
 | **CMS Content Studio Block** | Domain | Created (Must-Have) | CMS, Page Builder |
-| **Calendar & Date Picker Range** | Atomic | Must-Have Roadmap | ERP, Billing, Booking System |
-| **Kanban Drag-and-Drop Board** | Compound | Must-Have Roadmap | CRM, Task Management |
-| **3D Topology Fiber Map Viewer** | Domain | Nice-to-Have Roadmap | Advanced GIS & Subsea NMS |
-| **Rich Text Editor (WYSIWYG)** | Compound | Nice-to-Have Roadmap | CMS & Omni-Channel Email |
 
 ---
 
 ## Panduan Instalasi & Penggunaan Lokal
 
-### 1. Prasyarat System
-- **Node.js:** v22.x atau lebih baru
-- **Package Manager:** `npm`, `pnpm`, atau `bun`
-
-### 2. Cara Mengimpor Komponen ke Project Anda
 ```tsx
 import { Button } from './components/ui/Button';
 import { Card, CardTitle } from './components/ui/Card';

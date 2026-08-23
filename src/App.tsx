@@ -1,4 +1,3 @@
-import { ThemeMode } from './themes/types';
 import { useState } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
 import { useTheme } from './context/useThemeHook';
@@ -6,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import './i18n/config';
 import './styles/globals.css';
 
+import { ThemeMode } from './themes/types';
 import { Typography } from './components/ui/Typography';
 import { Button } from './components/ui/Button';
 import { Badge } from './components/ui/Badge';
@@ -21,7 +21,12 @@ import { Progress } from './components/ui/Progress';
 import { Tooltip } from './components/ui/Tooltip';
 import { Dropdown } from './components/ui/Dropdown';
 import { AnimatedIcon } from './components/ui/AnimatedIcon';
+import { Calendar } from './components/ui/Calendar';
+import { DatePickerRange } from './components/ui/DatePickerRange';
+
 import { CommandKbar } from './components/compound/CommandKbar';
+import { KanbanBoard } from './components/compound/KanbanBoard';
+import { RichTextEditor } from './components/compound/RichTextEditor';
 
 import { SaaSBlock } from './components/domains/SaaSBlock';
 import { CRMBlock } from './components/domains/CRMBlock';
@@ -33,6 +38,7 @@ import { InventoryBlock } from './components/domains/InventoryBlock';
 import { OmniChannelBlock } from './components/domains/OmniChannelBlock';
 import { CloudFilesBlock } from './components/domains/CloudFilesBlock';
 import { CMSBlock } from './components/domains/CMSBlock';
+import { TopologyMap } from './components/domains/TopologyMap';
 
 import { Documentation } from './docs/Documentation';
 
@@ -187,7 +193,12 @@ function AppContent() {
               {activeDomain === 'saas' && <SaaSBlock />}
               {activeDomain === 'crm' && <CRMBlock />}
               {activeDomain === 'billing' && <BillingBlock />}
-              {activeDomain === 'nms' && <NMSBlock />}
+              {activeDomain === 'nms' && (
+                <div className="flex flex-col gap-6">
+                  <NMSBlock />
+                  <TopologyMap />
+                </div>
+              )}
               {activeDomain === 'gis' && <GISBlock />}
               {activeDomain === 'erp' && <ERPBlock />}
               {activeDomain === 'inventory' && <InventoryBlock />}
@@ -212,6 +223,24 @@ function AppContent() {
                 <AnimatedIcon name="Zap" animation="pulse" size={24} />
                 <AnimatedIcon name="Activity" animation="glow" size={24} />
               </div>
+            </Card>
+
+            <Card padding="md">
+              <Typography variant="h3" className="mb-4">Calendar & Date Picker Range</Typography>
+              <div className="flex flex-col gap-3 items-start">
+                <DatePickerRange />
+                <Calendar />
+              </div>
+            </Card>
+
+            <Card padding="md" className="md:col-span-2">
+              <Typography variant="h3" className="mb-4">Kanban Drag-and-Drop Task Board</Typography>
+              <KanbanBoard />
+            </Card>
+
+            <Card padding="md" className="md:col-span-2">
+              <Typography variant="h3" className="mb-4">Rich Text Editor (WYSIWYG Mode)</Typography>
+              <RichTextEditor initialValue="Palette UI Rich Text Editor initialized..." />
             </Card>
 
             <Card padding="md">
@@ -248,7 +277,7 @@ function AppContent() {
               </div>
             </Card>
 
-            <Card padding="md" className="md:col-span-2">
+            <Card padding="md">
               <Typography variant="h3" className="mb-4">Accordion & Overlays</Typography>
               <div className="flex flex-col gap-4">
                 <Accordion
